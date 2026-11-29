@@ -1,0 +1,295 @@
+<title>サモナーズ・クラウン 遊び方</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* 遊び方の説明書。ゲーム画面と同じ深い緑の1色の見た目（暗い画面だけ）。大きな画像を縦に並べ、言葉は短く */
+:root {
+  --bg: #121c17;
+  --panel: #1b2a22;
+  --line: #2e4438;
+  --fg: #e8efe9;
+  --muted: #a9bcb0;
+  --accent: #f2c94c;   /* ゲーム内のガイドの黄色 */
+  --green: #5fc48a;
+  --red: #e5735f;
+  --display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  color-scheme: dark;
+}
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.75; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav.tabs .wrap { display: flex; gap: 8px; padding-block: 10px; }
+nav.tabs a { font-family: var(--display); font-weight: 700; color: var(--muted); text-decoration: none; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); }
+nav.tabs a[aria-current="page"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+nav.tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header.hero { padding-block: 40px 8px; display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--green); font-weight: 700; }
+h1 { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 5vw, 44px); line-height: 1.3; margin: 0; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lead { font-size: clamp(17px, 2.2vw, 20px); margin: 0; max-width: 40em; }
+h2 { font-family: var(--display); font-weight: 900; font-size: clamp(22px, 3.4vw, 30px); margin: 48px 0 16px; text-wrap: balance; }
+figure { margin: 0; }
+img.shot { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+/* 4つの手順 */
+.steps { display: grid; gap: 28px; }
+.step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.step .txt { min-width: 0; }
+.num { font-family: var(--display); font-weight: 900; font-size: 15px; color: var(--bg); background: var(--accent); width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; margin-bottom: 6px; }
+.step h3 { font-family: var(--display); font-weight: 900; font-size: 24px; margin: 0 0 6px; }
+.step p { margin: 0; }
+.key { display: inline-block; font-weight: 700; padding: 0 8px; border-radius: 6px; background: #2c4a3a; color: var(--fg); border: 1px solid #3f6150; white-space: nowrap; }
+.key.go { background: #2f7a55; border-color: #3f9a6d; }
+.key.sum { background: #4a2433; border-color: #c25b80; }
+.mouse { color: var(--accent); font-weight: 700; }
+.loop { margin-top: 8px; color: var(--green); font-weight: 700; }
+
+/* 画面の見方（番号つき） */
+.anno { position: relative; }
+.pin { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--display); font-weight: 900; font-size: 18px; display: grid; place-items: center; box-shadow: 0 0 0 3px rgba(18,28,23,.85); }
+.legend { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px 24px; }
+.legend li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; }
+.legend b.n { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--bg); display: grid; place-items: center; font-family: var(--display); font-size: 14px; margin-top: 3px; }
+
+/* こつ */
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 14px; }
+.tip { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.tip h4 { font-family: var(--display); font-weight: 900; font-size: 18px; margin: 0 0 4px; color: var(--accent); }
+.tip p { margin: 0; font-size: 16px; }
+.step.tall { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+.marks { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.marks li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 8px; }
+.ic { display: inline-grid; place-items: center; width: 32px; height: 28px; border-radius: 6px; background: #20302a; border: 1px solid #4a6a5a; font-weight: 700; }
+.ic.red { color: var(--red); background: transparent; border-color: transparent; font-family: var(--display); font-weight: 900; font-size: 18px; }
+.ic.glow { background: transparent; border: 3px solid var(--green); box-shadow: 0 0 6px var(--green); border-radius: 50%; width: 22px; height: 22px; }
+.note { margin: -6px 0 14px; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px; }
+.pair figcaption { color: var(--fg); font-size: 15px; }
+.plain { margin: 14px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.defs { margin: 12px 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; }
+.defs dt { font-family: var(--display); font-weight: 900; color: var(--accent); }
+.defs dd { margin: 0; }
+.soon { background: var(--panel); border: 1px dashed var(--line); border-radius: 14px; padding: 28px; color: var(--muted); text-align: center; }
+footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 720px) {
+  .step, .step.tall { grid-template-columns: minmax(0, 1fr); }
+  .pin { width: 24px; height: 24px; font-size: 13px; }
+}
+</style>
+
+<nav class="tabs" aria-label="ページ">
+  <div class="wrap">
+    <a href="#matome" id="tab-matome">1　遊び方のまとめ</a>
+    <a href="#tatakai" id="tab-tatakai">2　戦い方</a>
+  </div>
+</nav>
+
+<main>
+<section id="matome" class="page">
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">試遊版　序章〜第2章</div>
+      <h1>仲間を呼ぶ。行き先を決める。<br><em>「ターンを進める」</em>を押す。<br>あとは自動で戦います。</h1>
+      <p class="lead">あなたは召喚士ラデク。本から仲間を呼び、部隊に「どこへ行くか」を伝えます。あとはボタンを押せば、みんなが自分で考えて戦います。</p>
+    </header>
+
+    <h2>遊び方は、この4つ</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="txt">
+          <div class="num">1</div>
+          <h3>はじめる</h3>
+          <p>タイトルをクリックして<span class="key">はじめる</span>。<br>章の一覧で、いちばん上の<b>「はじめての契約」</b>から順に遊びます。</p>
+          <p style="margin-top:8px">会話はクリックで進みます。</p>
+        </div>
+        <figure><img class="shot" src="img/p1-list.jpg" alt="章の一覧。いちばん上が回想「はじめての契約」" loading="lazy"></figure>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <div class="num">2</div>
+          <h3>目的を読む</h3>
+          <p>戦いの前に、やることが出ます。<span class="key go">作戦開始</span>で始まります。</p>
+          <p style="margin-top:8px">目的は、あとでも画面の右上でいつでも見られます。</p>
+        </div>
+        <figure><img class="shot" src="img/p1-objective.jpg" alt="作戦目標：後ろの盗賊を片づけて、旅人とミレナに加勢する" loading="lazy"></figure>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <div class="num">3</div>
+          <h3>仲間を呼んで、指示する</h3>
+          <p><span class="key sum">召喚</span>で仲間を呼びます（ポイントの分だけ）。</p>
+          <p style="margin-top:8px">右の部隊を選んで、地図を<span class="mouse">Ctrl＋クリック</span>。</p>
+          <p>・地面なら <b>そこへ行く</b><br>・敵なら <b>その敵を攻撃</b></p>
+        </div>
+        <figure><img class="shot" src="img/p1-order.jpg" alt="ゴブリンから盗賊へ、攻撃の赤い矢印" loading="lazy"><figcaption>敵を Ctrl＋クリック。赤い矢印が「この敵を攻撃」</figcaption></figure>
+      </div>
+
+      <div class="step">
+        <div class="txt">
+          <div class="num">4</div>
+          <h3>ターンを進める</h3>
+          <p><span class="key go">ターンを進める ▶</span>を押すと、5ラウンド分みんなが自動で動いて戦います。</p>
+          <p class="loop">止まったら、また3へ。くり返して目的を果たせば勝ち。</p>
+        </div>
+        <figure><img class="shot" src="img/p1-fight.jpg" alt="戦っている場面。右上にラウンド4/5" loading="lazy"><figcaption>右上の線が、いま何ラウンド目か（5で1ターン）</figcaption></figure>
+      </div>
+    </div>
+
+    <h2>画面の見方</h2>
+    <figure class="anno">
+      <img class="shot" src="img/p1-screen.jpg" alt="戦いの画面全体" loading="lazy">
+      <span class="pin" style="left:84%;top:11%">1</span>
+      <span class="pin" style="left:85.6%;top:2.6%">2</span>
+      <span class="pin" style="left:72.5%;top:20.5%">3</span>
+      <span class="pin" style="left:72.5%;top:33%">4</span>
+      <span class="pin" style="left:4%;top:75.5%">5</span>
+      <span class="pin" style="left:56.6%;top:89.5%">6</span>
+      <span class="pin" style="left:64.2%;top:89.5%">7</span>
+    </figure>
+    <ol class="legend">
+      <li><b class="n">1</b><span><b>いまの目的</b>と、勝つ条件</span></li>
+      <li><b class="n">2</b><span><b>セーブ</b>（1つの章で3回まで）</span></li>
+      <li><b class="n">3</b><span><b>ターンと速さ</b>。再生が速すぎたら 1倍 に</span></li>
+      <li><b class="n">4</b><span><b>部隊</b>。押すと、その部隊への指示が開きます</span></li>
+      <li><b class="n">5</b><span><b>ガイドと会話</b>。黄色い字は遊び方のヒント</span></li>
+      <li><b class="n">6</b><span><b>召喚</b>。ポイントで仲間を呼ぶ</span></li>
+      <li><b class="n">7</b><span><b>ターンを進める</b>。押すと戦いが動く</span></li>
+    </ol>
+
+    <h2>困ったときは</h2>
+    <div class="tips">
+      <div class="tip"><h4>何をすればいいか分からない</h4><p>そのまま<b>ターンを進める</b>でも大丈夫。仲間は近くの敵と自分で戦います。</p></div>
+      <div class="tip"><h4>このターンの指示を全部取り消す</h4><p>「ターンを進める」を押す前なら、右の<b>このターンの指示を戻す</b>を2回押すと、このターンに出した指示が全部消えます。</p></div>
+      <div class="tip"><h4>負けそう</h4><p>うまくいっているうちに<b>セーブ</b>。負けても、セーブした所からやり直せます。</p></div>
+      <div class="tip"><h4>地図が見にくい</h4><p>下の <b>−　全体　＋</b> で大きさを変えられます。地図はドラッグで動かせます。</p></div>
+    </div>
+
+    <footer>遊んでみて分かりにくかった所・楽しかった所を、作者に教えてください。</footer>
+  </div>
+</section>
+
+<section id="tatakai" class="page" hidden>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">2ページ目</div>
+      <h1>戦い方</h1>
+      <p class="lead">細かく動かす必要はありません。<b>「どこへ行くか」</b>と<b>「どう戦うか」</b>を決めれば、兵は自分で戦います。</p>
+    </header>
+
+    <h2>ふつうのまま近づけば、自分で戦う</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="txt">
+          <p>部隊を選んで、地図を<span class="mouse">Ctrl＋クリック</span>で行き先を決めます。</p>
+          <p style="margin-top:8px">作戦が<span class="key">ふつう</span>なら、途中で敵に出会うと、そのまま戦います。倒したら、また行き先へ進みます。</p>
+          <p class="loop">迷ったら「ふつう」のままで大丈夫。</p>
+        </div>
+        <figure><img class="shot" src="img/p2-auto.jpg" alt="ピルカが道を進み、出会った盗賊と戦っている" loading="lazy"><figcaption>白い線が通った道。着く前に出会った盗賊と戦っています</figcaption></figure>
+      </div>
+      <div class="step">
+        <div class="txt">
+          <h3>兵の上の印</h3>
+          <ul class="marks">
+            <li><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4l-1 4.5L9.5 18 6 14.5 15.5 5zM4.5 13l6.5 6.5M7.5 16.5L4 20"/></svg></span>敵を攻撃しに行く</li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h13M12 6l6 6-6 6"/></svg></span>移動している</li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H7M12 6l-6 6 6 6"/></svg></span>下がる・逃げる</li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 20h10M8 4c0 5 8 5 8 8s-8 3-8 8M16 4c0 5-8 5-8 8s8 3 8 8"/></svg></span>待っている</li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v9M12 18.5v.5"/></svg></span>敵に見つかった</li>
+            <li><span class="ic red">-4</span>与えたダメージ</li>
+            <li><span class="ic glow"></span>光るふち：いま選んでいる兵</li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span>照準：攻撃する相手</li>
+          </ul>
+        </div>
+        <figure><img class="shot" src="img/p2-icons.jpg" alt="選んだピルカが光るふちで囲まれ、盗賊の上に剣と矢印の印" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <h2>挟み撃ちする（1体ずつの指示）</h2>
+    <p class="note">敵を前と横から同時に攻めると、早く倒せます。</p>
+    <div class="pair">
+      <figure><img class="shot" src="img/p2-pincer-a.jpg" alt="ゴブリンから盗賊へ赤い矢印" loading="lazy"><figcaption><b>A　正面から</b>：ゴブリンを選び、敵を Ctrl＋クリック。赤い矢印が「この敵を攻撃」</figcaption></figure>
+      <figure><img class="shot" src="img/p2-pincer-c.jpg" alt="ピルカの白い点線が敵の向こう側へ回る" loading="lazy"><figcaption><b>B　回り込む</b>：ピルカを選び、先に敵の向こう側の地面を Ctrl＋クリック、次に敵を Ctrl＋クリック。白い点線を通ってから攻撃します</figcaption></figure>
+    </div>
+    <div class="tip" style="margin-top:14px"><h4>Ctrl＋クリックのまとめ</h4><p>地面 → そこへ行く（4か所まで）／敵 → その敵を攻撃（倒すまで続く）／味方 → ついていく／自分 → その場所を守る</p></div>
+
+    <h2>ターンの進み方</h2>
+    <figure style="max-width:620px"><img class="shot" src="img/p2-turn.jpg" alt="ターン1 進行中 ラウンド5/5 の線と再生ボタン" loading="lazy"></figure>
+    <ul class="plain">
+      <li><span class="key go">ターンを進める ▶</span>で、<b>5ラウンド</b>分みんなが動きます。上の5本の線が、いま何ラウンド目か。</li>
+      <li>動いているあいだは指示を変えられません。止まったら（<b>作戦中</b>）、次の指示を出します。</li>
+      <li>⏮ で、いまのターンを最初から見直せます。速さは 1倍〜6倍。</li>
+    </ul>
+
+    <h2>部隊の画面</h2>
+    <div class="steps">
+      <div class="step tall">
+        <figure><img class="shot" src="img/p2-squad.jpg" alt="部隊の画面：どこへ・作戦・隊の命令・隊のまとまり" loading="lazy"></figure>
+        <div class="txt">
+          <p>右の部隊の名前を押すと開きます。名前の横の札は、その部隊が次にすること（<b>敵へ向かう</b>・<b>移動中</b>・<b>交戦中</b>・<b>待機</b>）。</p>
+          <dl class="defs">
+            <dt>作戦</dt><dd><b>ふつう</b>：見えた敵と戦う<br><b>守る</b>：その場で迎え撃つ<br><b>抜ける</b>：戦わずに行き先へ</dd>
+            <dt>進み方</dt><dd>ふつう／急行（速い）／忍び足（見つかりにくい）</dd>
+            <dt>離れてよい距離</dt><dd>敵を追って、どこまで離れてよいか。短いと持ち場から離れません</dd>
+            <dt>出発</dt><dd><b>すぐ出る</b>／<b>回復を待つ</b>（体力が戻ってから出る）。「隊のまとまり」を押すと出ます</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <h2>兵の画面</h2>
+    <div class="steps">
+      <div class="step tall">
+        <figure><img class="shot" src="img/p2-unit.jpg" alt="兵の画面：この兵が従う順 1身を守る 2個別の指示 3隊の命令 4役目" loading="lazy"></figure>
+        <div class="txt">
+          <p>部隊の画面の下、隊員の名前を押すと開きます。兵は<b>上の段ほど優先</b>して動きます。▶ がいま効いている段です。</p>
+          <dl class="defs">
+            <dt>1 身を守る</dt><dd>体力が減ったら下がる（30%・50%など）</dd>
+            <dt>2 個別の指示</dt><dd>Ctrl＋クリックで出した、この兵だけの指示。倒すか着くまで続きます。「取り消す」で隊の命令に戻ります</dd>
+            <dt>3 隊の命令</dt><dd>部隊の画面で決めたこと</dd>
+            <dt>4 役目</dt><dd>戦うときのやり方。攻める・持ち場・後衛守る・回り込む</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <h2>セーブ</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="txt">
+          <p>右上の<span class="key">セーブ 残り3</span>を押して、<b>いまの状態をセーブする</b>。</p>
+          <p style="margin-top:8px">1つの章で<b>3回まで</b>。1ターン進めてから、動きが止まっているときに使えます。負けたときは、セーブした所から始め直せます。</p>
+        </div>
+        <figure><img class="shot" src="img/p2-save.jpg" alt="セーブの窓：この章で残り3回、いまの状態をセーブする" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <footer>遊んでみて分かりにくかった所・楽しかった所を、作者に教えてください。</footer>
+  </div>
+</section>
+</main>
+
+<script>
+(function () {
+  var pages = ['matome', 'tatakai'];
+  function show() {
+    var id = (location.hash || '').slice(1);
+    if (pages.indexOf(id) < 0) id = 'matome';
+    pages.forEach(function (p) {
+      document.getElementById(p).hidden = p !== id;
+      var tab = document.getElementById('tab-' + p);
+      if (p === id) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
