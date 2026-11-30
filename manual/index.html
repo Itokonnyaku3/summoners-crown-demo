@@ -75,6 +75,9 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
 .defs dt { font-family: var(--display); font-weight: 900; color: var(--accent); }
 .defs dd { margin: 0; }
 .soon { background: var(--panel); border: 1px dashed var(--line); border-radius: 14px; padding: 28px; color: var(--muted); text-align: center; }
+/* 紹介動画（約50秒。動画は試遊版のサイトに置く。Dai 2026-11-30） */
+.trailer { margin-top: 8px; }
+.trailer video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; border: 1px solid var(--line); }
 footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
 
 @media (max-width: 720px) {
@@ -98,6 +101,16 @@ footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
       <h1>仲間を呼ぶ。行き先を決める。<br><em>「ターンを進める」</em>を押す。<br>あとは自動で戦います。</h1>
       <p class="lead">あなたは召喚士ラデク。本から仲間を呼び、部隊に「どこへ行くか」を伝えます。あとはボタンを押せば、みんなが自分で考えて戦います。</p>
     </header>
+
+    <figure class="trailer">
+      <!-- 試遊版のサイトでは ../trailer.mp4、配布zipでは ../game/trailer.mp4。どちらも無ければ試遊版のサイトから読む -->
+      <video controls playsinline preload="metadata">
+        <source src="../trailer.mp4" type="video/mp4">
+        <source src="../game/trailer.mp4" type="video/mp4">
+        <source src="https://itokonnyaku3.github.io/summoners-crown-demo/trailer.mp4" type="video/mp4">
+      </video>
+      <figcaption>紹介動画（約50秒・音が出ます）</figcaption>
+    </figure>
 
     <h2>遊び方は、この4つ</h2>
     <div class="steps">
