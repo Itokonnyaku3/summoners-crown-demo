@@ -1,1 +1,0 @@
-var e=new URL(`patch-bridge-3-dropped-C2K_Bq9G.png`,import.meta.url).href;export{e as default};
