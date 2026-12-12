@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>サモナーズ・クラウン スマホでの遊び方</title>
+<style>
+/* スマホ用の簡易マニュアル（Dai 2026-12-13）。1ページ・縦にも横にも読みやすく。遊び方の説明書（index.html）と同じ色 */
+:root {
+  --bg: #121c17; --panel: #1b2a22; --line: #2e4438; --fg: #e8efe9; --muted: #a9bcb0;
+  --accent: #f2c94c; --green: #5fc48a; --blue: #6cc7ff;
+  --body: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+dl { margin: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.7; }
+.wrap { max-width: 760px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 48px max(14px, env(safe-area-inset-left)); }
+.back { display: inline-block; color: var(--muted); font-size: 14px; text-decoration: none; padding: 4px 0; }
+.eyebrow { margin: 12px 0 0; font-size: 12px; letter-spacing: .1em; color: var(--green); font-weight: 700; }
+h1 { margin: 2px 0 8px; font-size: 24px; line-height: 1.35; }
+.lead { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+h2 { margin: 26px 0 8px; font-size: 18px; color: var(--accent); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px 12px; }
+.row { display: grid; grid-template-columns: 8.5em 1fr; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row dt { font-weight: 700; }
+.row dd { margin: 0; }
+@media (max-width: 420px) { .row { grid-template-columns: 1fr; } .row dt { color: var(--accent); } }
+b.btn { display: inline-block; padding: 0 8px; border: 1px solid #6d8a78; border-radius: 6px; background: #24372d; font-weight: 700; white-space: nowrap; }
+b.gold { color: #1c1408; background: var(--accent); border-color: #fff3c4; }
+b.sky { color: #08202c; background: var(--blue); border-color: #dff3ff; }
+.note { color: var(--muted); font-size: 14px; }
+ol { margin: 6px 0; padding-left: 1.4em; }
+ol li { margin: 4px 0; }
+.trouble dt { font-weight: 700; margin-top: 10px; }
+.trouble dd { margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 遊び方の説明書へ</a>
+  <p class="eyebrow">試遊版・スマホ用（テスト用の簡易対応）</p>
+  <h1>スマホでの遊び方</h1>
+  <p class="lead">スマホは横向きで遊びます。PCの「クリック」は「タップ」、「右クリック」は「長押し」と読みかえてください。</p>
+
+  <h2>はじめに</h2>
+  <div class="card"><dl>
+    <div class="row"><dt>横向きにする</dt><dd>縦向きのままだと「横向きにしてください」と出ます。</dd></div>
+    <div class="row"><dt>全画面</dt><dd>右上の <b class="btn">全画面</b> でアドレスバーが消え、広く使えます。iPhone では、Safari の共有ボタン →「ホーム画面に追加」から開くと全画面になります。</dd></div>
+    <div class="row"><dt>始める</dt><dd>タイトル画面はどこをタップしても始まります。</dd></div>
+  </dl></div>
+
+  <h2>基本の操作</h2>
+  <div class="card"><dl>
+    <div class="row"><dt>兵・部隊を選ぶ</dt><dd>兵を<b>タップ</b>。</dd></div>
+    <div class="row"><dt>行き先・攻撃</dt><dd>兵を選んでから、地図を<b>長押し</b>（約0.5秒）。地面＝そこへ行く、敵＝その隊を攻撃、味方＝ついていく。</dd></div>
+    <div class="row"><dt>選択を外す</dt><dd>何もない所を<b>タップ</b>。</dd></div>
+    <div class="row"><dt>行き先を続けて置く</dt><dd>下の <b class="btn">指示</b> を入れると、タップするたびに行き先が足されます（最大4か所）。入れている間は画面のふちが<b class="btn gold">金色</b>。終わるときは下の札の <b>✕ 終わる</b>。</dd></div>
+    <div class="row"><dt>進み方・着いたら</dt><dd>行き先を置くと、画面の端に「進み方・移動中・着いたら」の小窓が出ます。アイコンをタップして選びます。小窓の外をタップすると閉じます。</dd></div>
+    <div class="row"><dt>地図を動かす</dt><dd>指でなぞる。二本指で拡大・縮小（下の <b class="btn">−</b> <b class="btn">全体</b> <b class="btn">＋</b> でも）。</dd></div>
+  </dl></div>
+
+  <h2>部隊を組む</h2>
+  <div class="card">
+    <ol>
+      <li>下の <b class="btn">複数選択</b> を入れる（画面のふちが<b class="btn sky">水色</b>になります）。</li>
+      <li>入れたい兵を1体ずつタップ。</li>
+      <li>地図の左上に出る帯で、名前を決めて <b class="btn">部隊にする</b>。</li>
+    </ol>
+    <p class="note">入れたままだと兵を選べません。終わったら下の札の ✕ 終わる で切ってください。</p>
+  </div>
+
+  <h2>ターンを進める</h2>
+  <div class="card"><dl>
+    <div class="row"><dt>進める</dt><dd><b class="btn gold">ターンを進める ▶</b> を<b>長押し</b>（ボタンに色が満ちたら進みます）。押し間違い防止のためです。</dd></div>
+    <div class="row"><dt>再生中</dt><dd>左上の「再生中 ⏸ ⏭ 1倍」で、止める・次のラウンドへ・速さを変えられます。</dd></div>
+    <div class="row"><dt>自動継続</dt><dd>スマホでは使えません。毎ターン自分で進めます。</dd></div>
+  </dl></div>
+
+  <h2>「作戦」の引き出し</h2>
+  <div class="card"><dl>
+    <div class="row"><dt>開く・閉じる</dt><dd>右端の「作戦」の札をタップ。部隊の細かい設定、セーブ、⚙ 設定はここにあります。</dd></div>
+  </dl></div>
+
+  <h2>柵を立てる</h2>
+  <div class="card">
+    <ol>
+      <li>下の <b class="btn">建てる</b> →「柵」をタップ。</li>
+      <li>柵の<b>始めの端</b>をタップ。</li>
+      <li>柵の<b>終わりの端</b>をタップ。その間に柵が並びます（長さで1〜5本。向きは8方向にそろいます）。</li>
+    </ol>
+    <p class="note">置いている間は、下に「柵：始めの端をタップ」などの札が出ます。やめるときは札の ✕ やめる。ミレナの壁と同じ置き方です。</p>
+  </div>
+
+  <h2>困ったとき</h2>
+  <dl class="card trouble">
+    <dt>兵をタップしても選べない</dt>
+    <dd>「指示」か「複数選択」が入ったままです（画面のふちが金色か水色）。下の札の ✕ で切ってください。</dd>
+    <dt>下のボタンが見えない・画面がずれた</dt>
+    <dd>ページを読み込み直してください。全画面にすると直ることもあります。</dd>
+    <dt>文字が小さい</dt>
+    <dd>二本指で地図を拡大できます。ボタンや文字の大きさはPC向けのままです。</dd>
+  </dl>
+
+  <p class="note" style="margin-top:28px">スマホはテスト用の簡易対応です。遊んでみて分かりにくかった所を、作者に教えてください。</p>
+</div>
+</body>
+</html>
