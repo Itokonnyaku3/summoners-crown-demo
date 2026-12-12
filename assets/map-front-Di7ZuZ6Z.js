@@ -1,1 +1,0 @@
-var e=new URL(`map-front-D57vYsP5.png`,import.meta.url).href;export{e as default};

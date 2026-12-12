@@ -1,1 +1,0 @@
-var e=new URL(`map-front-DAtv-aiy.png`,import.meta.url).href;export{e as default};

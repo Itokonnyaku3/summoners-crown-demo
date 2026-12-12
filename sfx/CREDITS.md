@@ -1,5 +1,7 @@
 # 効果音の出典
 
+**ファイルの置き場（2026-12-02 Dai「WAVは64kで」）**：ゲームが読むのはこのフォルダの *.ogg（Opus 64kbps）。元の WAV と hurt.mp3 は content/audio-src/sfx/ に置いてある（ルサルカの歌の元の MP3 は content/audio-src/bgm/）。音を作り直したら、元のファイルから `ffmpeg -i 元.wav -c:a libopus -b:a 64k public/sfx/名前.ogg` で変換して置き換える。下の表のファイル名は元の WAV の名前。
+
 2026-11-29 の改訂で、以下の効果音を外部素材なしで合成した。
 WAV は 32 kHz・16-bit・モノラル。生成はリポジトリ直下で **python tools/sfx-gen/generate_mix.py**。
 
