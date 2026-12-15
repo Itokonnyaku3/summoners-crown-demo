@@ -1,1 +1,0 @@
-var e=new URL(`map-DDSB4iCl.webp`,import.meta.url).href;export{e as default};

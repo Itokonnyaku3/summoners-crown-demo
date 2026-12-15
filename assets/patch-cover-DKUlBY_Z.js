@@ -1,1 +1,0 @@
-var e=new URL(`patch-cover-8Fae4DFx.webp`,import.meta.url).href;export{e as default};
